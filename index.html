@@ -1,1 +1,214 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Цифровой архив ОСИ · Тестовый кабинет</title><style>*{box-sizing:border-box}body{margin:0;color:#163a33;background:#f6f7f2;font:17px/1.55 'Segoe UI',Arial,sans-serif}header{background:#143e37;color:white;padding:17px max(5vw,calc((100vw - 920px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header b{letter-spacing:.06em}header span{font-size:.82rem;background:#29584f;padding:4px 12px;border-radius:20px}main{max-width:960px;margin:auto;padding:35px 20px}h1{font:600 clamp(2.2rem,6vw,3.8rem)/1.05 Georgia,serif;margin:.35em 0}p{max-width:69ch}.sub,small{color:#4d675c}.filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:25px 0}label{font-size:.86rem;font-weight:600;display:grid;gap:4px;flex:1;min-width:min(200px,100%)}input,select,button{font:inherit;padding:10px 14px;min-height:44px;border-radius:5px;border:1px solid #93aaa2;background:white;color:inherit}button{cursor:pointer}button:hover{background:#ecf2ec}:focus-visible{outline:3px solid #af6e0a;outline-offset:2px}.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:16px 0;border-top:1px solid #c4d2ca}.row strong{display:block}.row button{color:#125748}dialog{width:min(35rem,95vw);border:1px solid #a6b8af;border-radius:10px;padding:24px;color:inherit}dialog::backdrop{background:#132e2ac4}dialog h2{line-height:1.2}dialog a{color:#125748;margin-right:20px}footer{margin-top:28px;font-size:.9rem;border-top:1px solid #c4d2ca;padding-top:12px;color:#4d675c}</style></head><body><header><b>ОСИ / Архив</b><span>Демостенд</span></header><main><small>Кабинет собственника · Учебный дом</small><h1>Документы дома</h1><p class="sub">Найдите отчёт или протокол, откройте его и скачайте учебную копию. Для теста не нужны регистрация и Telegram.</p><div class="filters"><label>Поиск по названию<input id="q" type="search" maxlength="100" placeholder="Например, освещение" autocomplete="off"></label><label>Раздел<select id="s"><option>Все разделы</option><option>Отчёты</option><option>Протоколы</option><option>Регистрация ОСИ</option><option>Договоры</option><option>Прочее</option></select></label><button id="reset">Сбросить</button></div><p id="count" aria-live="polite"></p><div id="list"></div><noscript>Для просмотра учебного архива включите JavaScript.</noscript><footer>Все материалы вымышлены. Поиск работает в браузере. Здесь нельзя отправить заявку, загрузить личные документы или написать боту.</footer></main><dialog id="d" aria-labelledby="title"><small id="meta"></small><h2 id="title"></h2><p id="body"></p><p><a id="download" download>Скачать образец (.txt)</a><button id="close">Закрыть</button></p></dialog><script>'use strict';const docs=[['Расходы на освещение за октябрь','Отчёты','31.10.2026','В учебном доме проверили светильники в подъездах и заменили две лампы. Это вымышленный пример ежемесячного отчёта.'],['Протокол собрания о ремонте двора','Протоколы','15.10.2026','Учебное собрание рассмотрело ремонт дорожек. В образце принято решение подготовить смету и обсудить её на следующем собрании.'],['Отчёт о работах за сентябрь','Отчёты','30.09.2026','В учебном примере завершена проверка дверей и выполнена окраска перил.'],['Обслуживание лифтов','Договоры','01.09.2026','Образец предмета договора: осмотр лифтов и плановое техническое обслуживание. Документ не является договором.'],['Устав учебного ОСИ','Регистрация ОСИ','05.08.2026','Демонстрационная выдержка: описание задач объединения и порядка хранения документов.'],['Памятка по архиву','Прочее','01.08.2026','Выберите раздел, откройте карточку документа и скачайте образец.']];const el=id=>document.getElementById(id);function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}function show(doc){const [title,section,date,body]=doc;el('title').textContent=title;el('meta').textContent=section+' · '+date;el('body').textContent=body;el('download').href='data:text/plain;charset=utf-8,'+encodeURIComponent('ДЕМОНСТРАЦИОННЫЙ ОБРАЗЕЦ\n'+title+'\n'+date+'\n\n'+body);el('download').download='osi-demo-'+(docs.indexOf(doc)+1)+'.txt';el('d').showModal();}function render(){const q=el('q').value.trim().toLocaleLowerCase('ru');const items=docs.filter(x=>(!el('s').selectedIndex||x[1]===el('s').value)&&x[0].toLocaleLowerCase('ru').includes(q));el('count').textContent=items.length?'Найдено документов: '+items.length:'Ничего не найдено. Измените запрос или сбросьте фильтры.';el('list').replaceChildren();for(const doc of items){const r=node('article','');r.className='row';const text=node('div','');text.append(node('small',doc[1]+' · '+doc[2]),node('strong',doc[0]));const b=node('button','Открыть');b.setAttribute('aria-label','Открыть: '+doc[0]);b.onclick=()=>show(doc);r.append(text,b);el('list').append(r)}}el('q').oninput=render;el('s').onchange=render;el('reset').onclick=()=>{el('q').value='';el('s').selectedIndex=0;render()};el('close').onclick=()=>el('d').close();render();</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Цифровой архив ОСИ · Тестовый стенд</title><link rel="stylesheet" href="demo.css"><script defer src="catalog.js"></script><script defer src="demo.js"></script>
+<style>
+:root{--navy:#13213F;--navy2:#22345C;--beige:#F4F0E8;--amber:#E8A33D;--soft:#FBEBCB;--ok:#1F8A5B;--muted:#5B6479;--line:#D9D3C5}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--beige);color:var(--navy);font-family:Inter,"Segoe UI",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:19px;margin:48px 0 4px}
+.cap{color:var(--muted);font-size:14px;margin:0 0 16px;max-width:70ch}
+.tok{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 6px}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.sw i{width:26px;height:26px;border-radius:6px;border:1px solid rgba(19,33,63,.18);display:block}
+button{font-family:inherit}
+
+/* админка */
+.scroll{overflow-x:auto;padding-bottom:6px}
+.desk{min-width:920px;display:grid;grid-template-columns:210px 1fr;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.side{background:var(--navy);padding:20px 0}
+.side b{display:block;padding:0 20px 2px;font-size:16px;color:#fff}
+.side small{display:block;padding:0 20px 18px;color:#AEB8D0;font-size:12px}
+.side a{display:flex;justify-content:space-between;padding:10px 20px;font-size:14px;color:#C9D0E0;border-left:3px solid transparent}
+.side a.on{color:#fff;background:var(--navy2);border-left-color:var(--amber)}
+.badge{background:var(--amber);color:var(--navy);border-radius:10px;padding:0 7px;font-size:12px;font-weight:600}
+.main{padding:22px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top h3{margin:0;font-size:21px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:18px;font-size:14px;color:var(--muted)}
+.tabs span{padding-bottom:10px}
+.tabs .on{color:var(--navy);font-weight:600;border-bottom:3px solid var(--amber)}
+.split{display:grid;grid-template-columns:270px 1fr;gap:24px}
+.req{padding:12px 14px;border-radius:8px;margin-bottom:8px;font-size:14px;background:var(--beige)}
+.req.on{background:#fff;outline:2px solid var(--navy)}
+.req small{display:block;color:var(--muted);font-size:12px}
+.req .tag{display:inline-block;margin-top:6px;background:var(--soft);border-radius:4px;padding:1px 7px;font-size:12px}
+.who{margin:0;font-size:18px}
+.when{margin:2px 0 14px;color:var(--muted);font-size:14px}
+.cmp{display:grid;grid-template-columns:150px 1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.cmp>div{padding:11px 14px;border-top:1px solid var(--line)}
+.cmp>.h{background:var(--navy);color:#fff;font-weight:600;border-top:0}
+.cmp>.k{background:var(--beige);color:var(--muted)}
+.cmp>.w{background:var(--soft)}
+.cmp>.w small{display:block;color:#7A4A00;font-size:12px;margin-top:2px}
+.cmp>.g{color:var(--ok);font-weight:600}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border-radius:8px;padding:10px 16px;font-weight:600;font-size:14px;border:1px solid transparent;cursor:pointer}
+.btn.go{background:var(--amber);color:var(--navy)}
+.btn.alt{background:#fff;border-color:var(--navy);color:var(--navy)}
+.btn.no{background:#fff;border-color:var(--line);color:#8A2D22}
+.note{margin:12px 0 0;font-size:13px;color:var(--muted)}
+
+/* телефоны */
+.row{display:flex;flex-wrap:wrap;gap:28px}
+.phone{width:320px;border:9px solid var(--navy);border-radius:34px;overflow:hidden;background:var(--beige);min-height:640px;display:flex;flex-direction:column}
+.pt{background:var(--navy);color:#fff;padding:16px 16px 14px}
+.pt h4{margin:0 0 10px;font-size:17px}
+.pt p{margin:-6px 0 0;font-size:12px;color:#AEB8D0}
+.pl{display:flex;gap:8px;font-size:12px}
+.pl span{background:var(--navy2);border-radius:14px;padding:3px 10px;color:#DDE3F0}
+.srch{margin:14px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.st{margin:4px 16px 8px;font-size:14px;font-weight:600}
+.nd{margin:0 16px 8px;background:#fff;border-radius:10px;padding:12px;font-size:14px;border-left:4px solid var(--amber)}
+.nd small,.doc small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.lst{margin:6px 16px 0;background:#fff;border-radius:14px}
+.lst div{display:flex;justify-content:space-between;padding:14px;font-size:14px;border-top:1px solid #EEE9DC}
+.lst div:first-child{border-top:0}
+.lst em{font-style:normal;color:var(--muted);font-size:13px}
+.foot{margin:auto 16px 14px;padding-top:14px;font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:8px;margin:14px 16px}
+.chips span{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 13px;font-size:13px}
+.chips .on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.doc{margin:0 16px 8px;background:#fff;border-radius:10px;padding:12px;font-size:14px}
+.doc small{margin-bottom:8px}
+.dl{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+
+/* бот */
+.chat{background:#E4EAF0;flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;background:#fff}
+.b.u{align-self:flex-end;background:#D4E4F7}
+.b small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.kb{display:grid;gap:6px;max-width:86%}
+.kb span{background:rgba(19,33,63,.1);border-radius:8px;padding:8px;text-align:center;font-weight:600;font-size:13px}
+.kb.two{grid-template-columns:1fr 1fr}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Цифровой архив ОСИ: тестовый стенд</h1><p class="safe">Интерактивный макет · Только учебные данные · Telegram не подключён</p>
+<p class="cap">Три главных сценария: администратор разбирает заявку на доступ, собственник открывает документы на телефоне, житель проходит регистрацию в Telegram-боте. Названия, имена и даты вымышлены.</p>
+<div class="tok">
+  <span class="sw"><i style="background:#13213F"></i>Ночной синий #13213F</span>
+  <span class="sw"><i style="background:#F4F0E8"></i>Бежевый #F4F0E8</span>
+  <span class="sw"><i style="background:#E8A33D"></i>Янтарный #E8A33D</span>
+  <span class="sw"><i style="background:#FBEBCB"></i>Светлый янтарь #FBEBCB</span>
+  <span class="sw"><i style="background:#1F8A5B"></i>Совпало #1F8A5B</span>
+  <span class="sw"><i style="background:#5B6479"></i>Второй текст #5B6479</span>
+</div>
+<p class="cap">Шрифт Inter. Радиусы: кнопки и поля 8 px, списки 12–14 px. Текст на янтарном всегда тёмно-синий.</p>
+
+<h2>1. Админка: заявка на доступ (компьютер)</h2>
+<p class="cap">Главный экран председателя. Слева очередь заявок, справа сравнение: что ввёл житель и что записано в реестре. Расхождения подсвечены, решение принимается тремя кнопками.</p>
+<div class="scroll">
+<div class="desk">
+  <div class="side">
+    <b>Архив ОСИ</b><small>Дом «Алатау 12»</small>
+    <a>Документы</a>
+    <a>Реестр собственников</a>
+    <a class="on">Заявки на доступ <span class="badge">3</span></a>
+    <a>Журнал просмотров</a>
+    <a>Настройки</a>
+  </div>
+  <div class="main">
+    <div class="top"><h3>Заявки на доступ</h3><span class="pill">Русский | Қазақша</span></div>
+    <div class="tabs"><span class="on">Новые 3</span><span>Одобренные</span><span>Отклонённые</span></div>
+    <div class="split">
+      <div>
+        <div class="req on">Серикбаев Ерлан<small>Квартира 47, сегодня в 09:12</small><span class="tag">ФИО неполное</span></div>
+        <div class="req">Ким Татьяна<small>Квартира 112, вчера</small><span class="tag">Контакт не передан</span></div>
+        <div class="req">Омарова Дана<small>Квартира 8, вчера</small><span class="tag">Квартиры нет в реестре</span></div>
+      </div>
+      <div>
+        <p class="who">Серикбаев Ерлан Маратович</p>
+        <p class="when">Заявка пришла из бота сегодня в 09:12</p>
+        <div class="cmp">
+          <div class="h"></div><div class="h">Ввёл житель</div><div class="h">Запись в реестре, кв. 47</div>
+          <div class="k">ФИО</div><div class="w">Серикбаев Ерлан М.<small>Неполное имя</small></div><div>Серикбаев Ерлан Маратович</div>
+          <div class="k">Квартира</div><div class="g">47</div><div class="g">47</div>
+          <div class="k">Номер телефона</div><div class="w">Контакт не передан<small>Номер не подтверждён Telegram</small></div><div>Номера в реестре нет</div>
+          <div class="k">Удостоверение</div><div>Фото приложено</div><div>нет</div>
+          <div class="k">Собственники квартиры</div><div>нет</div><div>Двое: Серикбаев Ерлан Маратович (доля 1/2), Серикбаева Айгуль Ермековна (доля 1/2)</div>
+        </div>
+        <div class="acts">
+          <button class="btn go">Одобрить доступ</button>
+          <button class="btn alt">Запросить уточнение</button>
+          <button class="btn no">Отклонить</button>
+        </div>
+        <p class="note">После решения житель получит сообщение в Telegram. Действие попадёт в журнал.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<h2>2. Кабинет собственника (телефон)</h2>
+<p class="cap">Слева главная: поиск, новое и разделы. Справа раздел «Протоколы собраний» с выбором года. Если у собственника несколько квартир, они переключаются в шапке.</p>
+<div class="row">
+  <div class="phone">
+    <div class="pt"><h4>Дом «Алатау 12»</h4><div class="pl"><span>Квартира 47</span><span>Русский</span></div></div>
+    <div class="srch">Найти документ</div>
+    <div class="st">Новое</div>
+    <div class="nd">Отчёт за октябрь 2026<small>Загружен сегодня</small></div>
+    <div class="nd">Протокол № 4, общее собрание<small>3 ноября 2026</small></div>
+    <div class="st" style="margin-top:14px">Разделы</div>
+    <div class="lst">
+      <div>Регистрация ОСИ <em>4</em></div>
+      <div>Протоколы собраний <em>по годам</em></div>
+      <div>Ежемесячные отчёты <em>по месяцам</em></div>
+      <div>Договоры <em>9</em></div>
+      <div>Прочее <em>6</em></div>
+    </div>
+    <div class="foot">Ваши просмотры документов записываются, их видит администратор ОСИ.</div>
+  </div>
+
+  <div class="phone">
+    <div class="pt"><h4>Протоколы собраний</h4><div class="pl"><span>Квартира 47</span><span>Русский</span></div></div>
+    <div class="chips"><span class="on">2026</span><span>2025</span><span>2024</span></div>
+    <div class="doc">Протокол № 4, общее собрание<small>3 ноября 2026, PDF, 1,4 МБ</small><button class="dl">Скачать</button></div>
+    <div class="doc">Протокол № 3, внеочередное собрание<small>14 августа 2026, PDF, 0,9 МБ</small><button class="dl">Скачать</button></div>
+    <div class="doc">Протокол № 2, общее собрание<small>21 мая 2026, PDF, 1,1 МБ</small><button class="dl">Скачать</button></div>
+    <div class="doc">Протокол № 1, избрание председателя<small>12 февраля 2026, PDF, 0,7 МБ</small><button class="dl">Скачать</button></div>
+  </div>
+</div>
+
+<h2>3. Telegram-бот</h2>
+<p class="cap">Слева регистрация: контакт, квартира, ФИО, согласие на обработку данных. Справа повседневная работа: уведомление о новом отчёте и меню быстрых запросов.</p>
+<div class="row">
+  <div class="phone">
+    <div class="pt"><h4>Архив ОСИ</h4><p>бот</p></div>
+    <div class="chat">
+      <div class="b">Здравствуйте! Это архив документов дома «Алатау 12». Подтвердим, что вы собственник, и откроем доступ.</div>
+      <div class="kb"><span>Поделиться номером телефона</span></div>
+      <div class="b u">Контакт: Ерлан, +7 7** *** ** 21</div>
+      <div class="b">Укажите номер квартиры.</div>
+      <div class="b u">47</div>
+      <div class="b">Напишите фамилию, имя и отчество полностью.</div>
+      <div class="b u">Серикбаев Ерлан Маратович</div>
+      <div class="b">Для доступа нам нужно обработать эти данные. Вы согласны?</div>
+      <div class="kb two"><span>Согласен</span><span>Читать условия</span></div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="pt"><h4>Архив ОСИ</h4><p>бот</p></div>
+    <div class="chat">
+      <div class="b">Доступ открыт. Квартира 47.</div>
+      <div class="b"><b>Новый отчёт: октябрь 2026</b><small>Загружен сегодня в 10:40</small></div>
+      <div class="kb two"><span>Открыть отчёт</span><span>Все документы</span></div>
+      <div class="b u">Последний отчёт</div>
+      <div class="b">Отчёт ОСИ за октябрь 2026.pdf<small>PDF, 1,2 МБ</small></div>
+      <div class="kb"><span>Последний отчёт</span><span>Протоколы за год</span><span>Открыть кабинет</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
