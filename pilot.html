@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Цифровой архив ОСИ · Тест пилота</title>
+<link rel="stylesheet" href="pilot.css">
+<script defer src="pilot.js"></script>
+</head>
+<body>
+<header><div class="wrap brand"><span>Цифровой архив ОСИ</span><strong>Тестовый сценарий</strong></div></header>
+<main class="wrap">
+<nav aria-label="Разделы демостенда"><a href="index.html">← К макетам экранов</a></nav>
+<h1>Доступ к архиву</h1>
+<p class="intro">Пройдите путь от заявки в офисе ОСИ до отзыва доступа. Это браузерная симуляция: реальные данные не нужны. Telegram, Hostinger и сервер в Казахстане к странице не подключены.</p>
+<noscript><p>Для интерактивного сценария включите JavaScript. Никаких данных вводить не нужно.</p></noscript>
+<section class="desk" aria-label="Учебный сценарий">
+<aside><h2>Порядок теста</h2><ol id="steps"><li>Оформить заявку</li><li>Одобрить и выдать доступ</li><li>Открыть архив</li><li>Отозвать доступ и проверить отказ</li></ol><button id="reset" type="button" class="quiet">Начать заново</button></aside>
+<div class="work">
+<p class="eyebrow" id="role">Офис ОСИ</p>
+<h2 id="stage">Учебная заявка</h2>
+<p id="detail">Вы оформляете доступ вымышленному собственнику. Личные данные не вводятся.</p>
+<dl><div><dt>Дом</dt><dd>Учебный дом</dd></div><div><dt>Запись</dt><dd>ОБРАЗЕЦ‑01</dd></div><div><dt>Доступ</dt><dd id="access">Не выдан</dd></div></dl>
+<button id="primary" type="button" disabled>Оформить заявку</button>
+<p id="status" role="status" aria-atomic="true">Начните с оформления заявки.</p>
+<article id="document" hidden><h3>Отчёт о работах · учебный образец</h3><p>Проверено освещение подъездов. Заменены две лампы. Документ вымышленный.</p></article>
+</div></section>
+<section class="notes" aria-label="Границы проверки">
+<h2>Что проверяет этот стенд</h2>
+<p>Здесь можно проверить понятность шагов и то, как интерфейс показывает отказ после отзыва. В рабочем контуре проверка прав и данные должны оставаться на сервере в Казахстане. Этот стенд не проверяет реальный сервер, сетевую изоляцию или резервное восстановление.</p>
+</section>
+</main></body></html>
